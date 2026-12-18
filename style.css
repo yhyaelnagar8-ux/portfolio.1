@@ -1,0 +1,79 @@
+body {
+font-family: 'Cairo', sans-serif;
+transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.fade-in {
+animation: fadeIn 0.35s ease-out forwards;
+}
+
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(10px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.card-hover {
+transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+transform: translateY(-4px);
+box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.18);
+}
+
+.accordion-content {
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.4s ease, opacity 0.3s ease;
+opacity: 0;
+}
+
+.accordion-item.open .accordion-content {
+max-height: 1500px;
+opacity: 1;
+}
+
+.accordion-item.open .accordion-arrow {
+transform: rotate(180deg);
+}
+
+.flashcard-inner {
+transition: transform 0.5s;
+transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+backface-visibility: hidden;
+}
+
+.flashcard-back {
+transform: rotateY(180deg);
+}
+
+::-webkit-scrollbar {
+width: 8px;
+}
+
+::-webkit-scrollbar-track {
+background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+background: #cbd5e1;
+border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+background: #334155;
+}
